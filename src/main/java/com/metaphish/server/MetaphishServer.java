@@ -190,7 +190,9 @@ public final class MetaphishServer {
                 "StorageQuotaMb", "StorageUsedMb",
                 "PageUrl", "Referrer", "Timezone",
                 "CameraFrontFile", "CameraBackFile", "CameraVideoFile", "CameraVideoBackFile",
-                "IsSecureContext", "LocalIpAddresses", "InstalledFonts", "KeystrokeLog"
+                "IsSecureContext", "LocalIpAddresses", "InstalledFonts", "KeystrokeLog",
+                "ColorScheme", "ReducedMotion", "ScreenCaptureSupported",
+                "WebXrSupported", "DeviceMotionSupported", "PwaStandaloneMode"
         };
 
         for (String Field : Fields) {
