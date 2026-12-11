@@ -1,4 +1,4 @@
-# Metaphish
+![Internal Architecture](public/img/MP.jpg)
 
 **Phishing Awareness & Red Team Profiling Tool**
 
