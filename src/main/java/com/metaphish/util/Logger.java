@@ -185,7 +185,7 @@ public final class Logger {
 
     public static void Link(String Label, String Url) {
         System.out.println(
-                AnsiColor.BrightBlack + "  [" + AnsiColor.Cyan + AnsiColor.Bold + Label + AnsiColor.Reset + AnsiColor.BrightBlack + "]"
+                AnsiColor.BrightBlack + "[" + AnsiColor.Cyan + AnsiColor.Bold + Label + AnsiColor.Reset + AnsiColor.BrightBlack + "]"
                         + AnsiColor.Reset + "  " + AnsiColor.BrightWhite + AnsiColor.Bold + Url + AnsiColor.Reset);
     }
 

@@ -109,11 +109,11 @@ public final class Metaphish {
         Logger.Info("Server started on port " + Config.ServerPort);
         Logger.Info("Template: " + Config.DefaultTemplate + " | Camera: " + Config.CameraMode
                 + (Config.CameraMode.equals("video") ? " (" + Config.VideoDuration + "s)" : ""));
-        Logger.Link("Phishing Page", Protocol + "://" + Host + ":" + Config.ServerPort + "/");
-        Logger.Link("Admin Panel  ", Protocol + "://" + Host + ":" + Config.ServerPort + "/status");
-        Logger.Link("Admin Login  ", Protocol + "://" + Host + ":" + Config.ServerPort + "/status/login");
-        Logger.Info("Admin credentials → " + Config.AdminUsername + " / " + Config.AdminPassword);
-        Logger.Info("Press Ctrl+C to stop.");
+        Logger.Info("phishing page start on : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/");
+        Logger.Info("admin panel : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/status");
+        Logger.Info("admin Login : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/status/login");
+        Logger.Info("admin credentials > " + Config.AdminUsername + " / " + Config.AdminPassword);
+        Logger.Info("press Ctrl+C to stop.");
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             Logger.Info("Shutting down...");
