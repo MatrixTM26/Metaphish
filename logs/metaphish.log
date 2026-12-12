@@ -1,8 +1,0 @@
-[2026-12-11 13:28:47] [INFO] Server started on port 8080
-[2026-12-11 13:28:47] [INFO] Template: facebook | Camera: video (5s)
-[2026-12-11 13:28:47] [INFO] phishing page start on : http://10.5.227.42:8080/
-[2026-12-11 13:28:47] [INFO] admin panel : http://10.5.227.42:8080/status
-[2026-12-11 13:28:47] [INFO] admin Login : http://10.5.227.42:8080/status/login
-[2026-12-11 13:28:47] [INFO] admin credentials > tm2 / pass123x
-[2026-12-11 13:28:47] [INFO] press Ctrl+C to stop.
-[2026-12-11 13:28:52] [INFO] Shutting down...

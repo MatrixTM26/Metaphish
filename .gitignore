@@ -1,0 +1,5 @@
+logs/
+*.log
+metaphish.log
+data/
+data/*.json
