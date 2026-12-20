@@ -10,8 +10,8 @@ com/metaphish/module/ReportGenerator.class
 com/metaphish/util/JsonUtil.class
 com/metaphish/module/DataCapture.class
 com/metaphish/util/SessionManager.class
-com/metaphish/server/SslManager.class
 com/metaphish/module/FormCapture.class
+com/metaphish/server/SslManager.class
 com/metaphish/service/IpGeolocation.class
 com/metaphish/server/MetaphishServer.class
 com/metaphish/util/Logger.class

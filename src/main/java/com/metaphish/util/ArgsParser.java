@@ -47,7 +47,7 @@ public final class ArgsParser {
     }
 
     public void PrintHelp() {
-        System.out.println("Usage: java -jar metaphish.jar [OPTIONS]");
+        System.out.println("usage: java -jar target/metaphish.jar [OPTIONS]");
         System.out.println();
         System.out.println("Options:");
         System.out.println("  -c, --config <file>          Config file path (default: metaphish.properties)");

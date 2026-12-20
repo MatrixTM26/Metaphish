@@ -116,11 +116,7 @@ public final class Logger {
     }
 
     public static void Success(String Message, Object... Args) {
-        Emit(Level.INFO, "OK", AnsiColor.BrightGreen, Message, Args);
-    }
-
-    public static void Ok(String Message, Object... Args) {
-        Emit(Level.INFO, "OK", AnsiColor.BrightGreen, Message, Args);
+        Emit(Level.INFO, "SUCCESS", AnsiColor.BrightGreen, Message, Args);
     }
 
     public static void Verbose(String Message, Object... Args) {
@@ -129,8 +125,7 @@ public final class Logger {
     }
 
     public static void Custom(String Text) {
-        System.out.print(Format(Text));
-        System.out.flush();
+        Custom(Text, (Object[]) null);
     }
 
     public static void Custom(String Text, Object... Args) {
@@ -139,8 +134,7 @@ public final class Logger {
     }
 
     public static void Custom(String Text, long DelayMs) {
-        System.out.print(Format(Text));
-        System.out.flush();
+        Custom(Text);
         if (DelayMs > 0) {
             try { Thread.sleep(DelayMs); }
             catch (InterruptedException Interrupted) { Thread.currentThread().interrupt(); }
@@ -152,11 +146,7 @@ public final class Logger {
     }
 
     public static void Visitor(String IpAddress, String UserAgent) {
-        Emit(Level.INFO, "INFO", AnsiColor.Blue,
-                "Visitor → " + AnsiColor.Orange + IpAddress + AnsiColor.Reset
-                        + AnsiColor.White + "  │  " + AnsiColor.BrightBlack
-                        + UserAgent.substring(0, Math.min(UserAgent.length(), 55)) + "…",
-                null);
+        Emit(Level.INFO, "INFO", AnsiColor.Blue, "Visitor -> " + AnsiColor.Orange + IpAddress + AnsiColor.Reset + AnsiColor.White + "  -  " + AnsiColor.BrightBlack + UserAgent.substring(0, Math.min(UserAgent.length(), 55)) + "...", null);
     }
 
     public static void Capture(String IpAddress) {
@@ -167,15 +157,15 @@ public final class Logger {
     public static void Credential(String Username, String Password) {
         System.out.println();
         System.out.println("  " + AnsiColor.BrightRed + AnsiColor.Bold + "CREDENTIAL CAPTURED" + AnsiColor.Reset);
-        PrintRow("Username", TruncateValue(Username, ValueMaxWidth), AnsiColor.BrightYellow);
-        PrintRow("Password", TruncateValue(Password, ValueMaxWidth), AnsiColor.BrightRed);
+        PrintRow("username", TruncateValue(Username, ValueMaxWidth), AnsiColor.BrightYellow);
+        PrintRow("password", TruncateValue(Password, ValueMaxWidth), AnsiColor.BrightRed);
         System.out.println();
         if (FileEnabled) FileQueue.offer("[" + Timestamp() + "] [CRED] Username=" + Username + " | Password=" + Password);
     }
 
     public static void Camera(String IpAddress) {
         Emit(Level.INFO, "OK", AnsiColor.BrightGreen,
-                "Camera image  " + AnsiColor.Orange + IpAddress, null);
+                "camera image  " + AnsiColor.Orange + IpAddress, null);
     }
 
     public static void Video(String IpAddress) {
@@ -291,11 +281,7 @@ public final class Logger {
 
         if (HasGps) {
             System.out.println("  " + AnsiColor.BrightBlack + "GPS MAP" + AnsiColor.Reset);
-            System.out.println("  " + AnsiColor.BrightBlack + PadRight("", LabelColumnWidth) + AnsiColor.Reset
-                    + "  " + AnsiColor.BrightBlack + "│" + AnsiColor.Reset
-                    + "  " + AnsiColor.Cyan + AnsiColor.Underline
-                    + "https://www.google.com/maps?q=" + GpsLat + "," + GpsLon
-                    + AnsiColor.Reset);
+            PrintRow("", "https://www.google.com/maps?q=" + GpsLat + "," + GpsLon, AnsiColor.Cyan + AnsiColor.Underline);
             System.out.println();
         }
     }
@@ -342,6 +328,12 @@ public final class Logger {
         if ((Label.equals("IsProxy") || Label.equals("IsHosting")) && Value.equals("true")) {
             return AnsiColor.BrightRed;
         }
+        if (Label.equals("IsSecureContext") && Value.equals("false")) {
+            return AnsiColor.BrightRed;
+        }
+        if (Label.equals("PwaStandaloneMode") && Value.equals("true")) {
+            return AnsiColor.BrightCyan;
+        }
         if (Value.equals("true")) {
             return AnsiColor.BrightGreen;
         }
@@ -363,12 +355,6 @@ public final class Logger {
         if (Label.equals("BatteryLevel")) {
             return AnsiColor.BrightGreen;
         }
-        if (Label.equals("IsSecureContext") && Value.equals("false")) {
-            return AnsiColor.BrightRed;
-        }
-        if (Label.equals("IsSecureContext") && Value.equals("true")) {
-            return AnsiColor.BrightGreen;
-        }
         if (Label.equals("LocalIpAddresses")) {
             return AnsiColor.Cyan;
         }
@@ -379,9 +365,6 @@ public final class Logger {
             return Value.equals("dark") ? AnsiColor.BrightBlack : AnsiColor.BrightYellow;
         }
         if (Label.equals("DownlinkMbps") || Label.equals("NetworkRtt") || Label.equals("EffectiveConnectionType")) {
-            return AnsiColor.BrightCyan;
-        }
-        if (Label.equals("PwaStandaloneMode") && Value.equals("true")) {
             return AnsiColor.BrightCyan;
         }
         return AnsiColor.BrightWhite;

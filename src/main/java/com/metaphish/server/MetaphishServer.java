@@ -276,7 +276,7 @@ public final class MetaphishServer {
         String VideoContentType = Exchange.getRequestHeaders().getFirst("Content-Type");
         String VideoExtension   = (VideoContentType != null && VideoContentType.contains("mp4")) ? ".mp4" : ".webm";
         byte[] VideoBytes       = Exchange.getRequestBody().readAllBytes();
-        String FileName         = VideoSource + "_" + System.currentTimeMillis() + VideoExtension;
+        String FileName         = VideoSource + "-" + System.currentTimeMillis() + VideoExtension;
         new File(Config.ImagesDirectory).mkdirs();
         Files.write(Path.of(Config.ImagesDirectory + "/" + FileName), VideoBytes);
         Logger.Video(IpAddress);
@@ -407,11 +407,13 @@ public final class MetaphishServer {
         int ImageCount = CountImages();
         int VideoCount = CountVideos();
         int GpsCount = CountGps();
-        String Json = "{\"DeviceCaptures\":" + DeviceCount
-                + ",\"FormCaptures\":" + FormCount
-                + ",\"CameraImages\":" + ImageCount
-                + ",\"VideoCaptures\":" + VideoCount
-                + ",\"GpsLocations\":" + GpsCount + "}";
+        String Json = 
+            "{\"DeviceCaptures\":" + DeviceCount +
+            ",\"FormCaptures\":" + FormCount +
+            ",\"CameraImages\":" + ImageCount +
+            ",\"VideoCaptures\":" + VideoCount +
+            ",\"GpsLocations\":" + GpsCount + 
+            "}";
         SendJson(Exchange, 200, Json);
     }
 

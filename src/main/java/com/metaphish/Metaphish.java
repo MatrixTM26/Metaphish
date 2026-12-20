@@ -106,8 +106,8 @@ public final class Metaphish {
                 ? (DetectedLanIp != null ? DetectedLanIp : "YOUR_IP")
                 : Config.ServerHost;
 
-        Logger.Info("Server started on port " + Config.ServerPort);
-        Logger.Info("Template: " + Config.DefaultTemplate + " | Camera: " + Config.CameraMode
+        Logger.Info("server started on port " + Config.ServerPort);
+        Logger.Info("template: " + Config.DefaultTemplate + " | Camera: " + Config.CameraMode
                 + (Config.CameraMode.equals("video") ? " (" + Config.VideoDuration + "s)" : ""));
         Logger.Info("phishing page start on : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/");
         Logger.Info("admin panel : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/status");

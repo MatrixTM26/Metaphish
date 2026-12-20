@@ -17,8 +17,7 @@ public final class ReportGenerator {
     private final String ReportDirectory;
     private final String ImagesDirectory;
 
-    public ReportGenerator(DataCapture DeviceCapture, FormCapture CredentialCapture,
-                           String ReportDirectory, String ImagesDirectory) {
+    public ReportGenerator(DataCapture DeviceCapture, FormCapture CredentialCapture, String ReportDirectory, String ImagesDirectory) {
         this.DeviceCapture = DeviceCapture;
         this.CredentialCapture = CredentialCapture;
         this.ReportDirectory = ReportDirectory;
