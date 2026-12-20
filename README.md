@@ -1,4 +1,4 @@
-![Internal Architecture](public/img/MP.jpg)
+![Internal Architecture](public/img/MP.png)
 
 **Phishing Awareness & Red Team Profiling Tool**
 
