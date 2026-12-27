@@ -35,16 +35,26 @@ public final class Metaphish {
         String ConfigFile = Args.Get("metaphish.properties", "c", "config");
         AppConfig Config = new AppConfig(ConfigFile);
 
-        if (Args.Has("s", "host"))           Config.Override("host",           Args.Get("0.0.0.0",   "s", "host"));
-        if (Args.Has("p", "port"))           Config.Override("port",           Args.Get("8080",       "p", "port"));
-        if (Args.Has("t", "template"))       Config.Override("template",       Args.Get("google",     "t", "template"));
-        if (Args.Has("u", "username"))       Config.Override("username",       Args.Get("admin",      "u", "username"));
-        if (Args.Has("P", "password"))       Config.Override("password",       Args.Get("metaphish",  "P", "password"));
-        if (Args.Has("ssl"))                 Config.Override("ssl",            "true");
-        if (Args.Has("log-level"))           Config.Override("log-level",      Args.Get("INFO",       "log-level"));
-        if (Args.Has("camera-mode"))         Config.Override("camera-mode",    Args.Get("front",      "camera-mode"));
-        if (Args.Has("video-source"))        Config.Override("video-source",   Args.Get("front",      "video-source"));
-        if (Args.Has("video-duration"))      Config.Override("video-duration", Args.Get("10",         "video-duration"));
+        if (Args.Has("s", "host"))
+            Config.Override("host", Args.Get("0.0.0.0", "s", "host"));
+        if (Args.Has("p", "port"))
+            Config.Override("port", Args.Get("8080", "p", "port"));
+        if (Args.Has("t", "template"))
+            Config.Override("template", Args.Get("google", "t", "template"));
+        if (Args.Has("u", "username"))
+            Config.Override("username", Args.Get("admin", "u", "username"));
+        if (Args.Has("P", "password"))
+            Config.Override("password", Args.Get("metaphish", "P", "password"));
+        if (Args.Has("ssl"))
+            Config.Override("ssl", "true");
+        if (Args.Has("log-level"))
+            Config.Override("log-level", Args.Get("INFO", "log-level"));
+        if (Args.Has("camera-mode"))
+            Config.Override("camera-mode", Args.Get("front", "camera-mode"));
+        if (Args.Has("video-source"))
+            Config.Override("video-source", Args.Get("front", "video-source"));
+        if (Args.Has("video-duration"))
+            Config.Override("video-duration", Args.Get("10", "video-duration"));
 
         boolean Verbose = Args.Has("v", "verbose");
 
@@ -100,15 +110,12 @@ public final class Metaphish {
         MetaphishServer Server = new MetaphishServer(Config);
         Server.Start();
 
-        String Protocol        = Config.SslEnabled ? "https" : "http";
-        String DetectedLanIp   = DetectLanIpAddress();
-        String Host            = Config.ServerHost.equals("0.0.0.0")
-                ? (DetectedLanIp != null ? DetectedLanIp : "YOUR_IP")
-                : Config.ServerHost;
+        String Protocol = Config.SslEnabled ? "https" : "http";
+        String DetectedLanIp = DetectLanIpAddress();
+        String Host = Config.ServerHost.equals("0.0.0.0") ? (DetectedLanIp != null ? DetectedLanIp : "YOUR_IP") : Config.ServerHost;
 
         Logger.Info("server started on port " + Config.ServerPort);
-        Logger.Info("template: " + Config.DefaultTemplate + " | Camera: " + Config.CameraMode
-                + (Config.CameraMode.equals("video") ? " (" + Config.VideoDuration + "s)" : ""));
+        Logger.Info("template: " + Config.DefaultTemplate + " | Camera: " + Config.CameraMode + (Config.CameraMode.equals("video") ? " (" + Config.VideoDuration + "s)" : ""));
         Logger.Info("phishing page start on : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/");
         Logger.Info("admin panel : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/status");
         Logger.Info("admin Login : " + Protocol + "://" + Host + ":" + Config.ServerPort + "/status/login");
@@ -129,7 +136,8 @@ public final class Metaphish {
             Enumeration<NetworkInterface> Interfaces = NetworkInterface.getNetworkInterfaces();
             while (Interfaces.hasMoreElements()) {
                 NetworkInterface Interface = Interfaces.nextElement();
-                if (Interface.isLoopback() || !Interface.isUp()) continue;
+                if (Interface.isLoopback() || !Interface.isUp())
+                    continue;
                 Enumeration<InetAddress> Addresses = Interface.getInetAddresses();
                 while (Addresses.hasMoreElements()) {
                     InetAddress Address = Addresses.nextElement();
@@ -138,7 +146,8 @@ public final class Metaphish {
                     }
                 }
             }
-        } catch (Exception Ignored) {}
+        } catch (Exception Ignored) {
+        }
         return null;
     }
 }

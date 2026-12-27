@@ -101,7 +101,8 @@ public final class ExportManager {
     }
 
     private static String padRight(String Text, int Width) {
-        if (Text.length() >= Width) return Text;
+        if (Text.length() >= Width)
+            return Text;
         return Text + " ".repeat(Width - Text.length());
     }
 }

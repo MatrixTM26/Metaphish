@@ -63,9 +63,7 @@ public final class ReportGenerator {
         Html.append("</style></head><body>");
 
         Html.append("<h1>METAPHISH</h1>");
-        Html.append("<div class=\"subtitle\">Cyber Security Awareness Report &mdash; Generated: ")
-            .append(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
-            .append("</div>");
+        Html.append("<div class=\"subtitle\">Cyber Security Awareness Report &mdash; Generated: ").append(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))).append("</div>");
 
         Html.append("<div class=\"stats\">");
         Html.append(StatCard("Device Captures", String.valueOf(Devices.size())));
@@ -105,7 +103,8 @@ public final class ReportGenerator {
                     Html.append("<img src=\"data:").append(MimeType).append(";base64,").append(Base64Data).append("\" alt=\"Camera capture\">");
                     Html.append("<div class=\"camera-info\">").append(Escape(ImageFile)).append("</div>");
                     Html.append("</div>");
-                } catch (IOException Ignored) {}
+                } catch (IOException Ignored) {
+                }
             }
             Html.append("</div>");
         }
@@ -128,8 +127,7 @@ public final class ReportGenerator {
                 Html.append("<td>").append(Escape(Device.getOrDefault("DeviceBrand", ""))).append(" ").append(Escape(Device.getOrDefault("DeviceModel", ""))).append("</td>");
                 Html.append("<td>").append(Escape(Device.getOrDefault("BrowserName", ""))).append(" ").append(Escape(Device.getOrDefault("BrowserVersion", ""))).append("</td>");
                 if (HasGps) {
-                    Html.append("<td><a class=\"gps-link\" href=\"https://maps.google.com/?q=").append(Lat).append(",").append(Lon).append("\" target=\"_blank\">")
-                        .append(Lat).append(", ").append(Lon).append("</a></td>");
+                    Html.append("<td><a class=\"gps-link\" href=\"https://maps.google.com/?q=").append(Lat).append(",").append(Lon).append("\" target=\"_blank\">").append(Lat).append(", ").append(Lon).append("</a></td>");
                 } else {
                     Html.append("<td><span class=\"badge badge-yellow\">No GPS</span></td>");
                 }
@@ -153,13 +151,15 @@ public final class ReportGenerator {
     }
 
     private String Escape(String Text) {
-        if (Text == null) return "";
+        if (Text == null)
+            return "";
         return Text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     }
 
     private int CountImages() {
         File ImagesDir = new File(ImagesDirectory);
-        if (!ImagesDir.exists()) return 0;
+        if (!ImagesDir.exists())
+            return 0;
         String[] Files = ImagesDir.list((Dir, Name) -> Name.endsWith(".jpg") || Name.endsWith(".png") || Name.endsWith(".jpeg"));
         return Files != null ? Files.length : 0;
     }
@@ -168,14 +168,16 @@ public final class ReportGenerator {
         int Count = 0;
         for (Map<String, String> Device : Devices) {
             String Lat = Device.getOrDefault("GpsLatitude", "");
-            if (!Lat.isEmpty() && !Lat.equals("Permission Denied") && !Lat.equals("Not Available")) Count++;
+            if (!Lat.isEmpty() && !Lat.equals("Permission Denied") && !Lat.equals("Not Available"))
+                Count++;
         }
         return Count;
     }
 
     private List<String> ListImages() {
         File ImagesDir = new File(ImagesDirectory);
-        if (!ImagesDir.exists()) return List.of();
+        if (!ImagesDir.exists())
+            return List.of();
         String[] FileNames = ImagesDir.list((Dir, Name) -> Name.endsWith(".jpg") || Name.endsWith(".png") || Name.endsWith(".jpeg"));
         return FileNames != null ? List.of(FileNames) : List.of();
     }

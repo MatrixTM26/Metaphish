@@ -14,33 +14,32 @@ import java.util.concurrent.BlockingQueue;
 
 public final class Logger {
 
-    public enum Level {
-        VERBOSE, DEBUG, INFO, WARN, ERROR
-    }
+    public enum Level { VERBOSE, DEBUG, INFO, WARN, ERROR }
 
-    private static volatile Level   CurrentLevel   = Level.INFO;
+    private static volatile Level CurrentLevel = Level.INFO;
     private static volatile boolean VerboseEnabled = false;
-    private static volatile boolean FileEnabled    = false;
-    private static volatile String  LogFilePath    = "logs/metaphish.log";
-    private static volatile int     MaxEntries     = 1000;
+    private static volatile boolean FileEnabled = false;
+    private static volatile String LogFilePath = "logs/metaphish.log";
+    private static volatile int MaxEntries = 1000;
 
-    private static final BlockingQueue<String> FileQueue          = new ArrayBlockingQueue<>(4096);
-    private static final DateTimeFormatter     TimestampFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final BlockingQueue<String> FileQueue = new ArrayBlockingQueue<>(4096);
+    private static final DateTimeFormatter TimestampFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static Thread WriterThread;
 
     private static final int LabelColumnWidth = 26;
-    private static final int ValueMaxWidth    = 52;
-    private static final int SeparatorWidth   = 64;
+    private static final int ValueMaxWidth = 52;
+    private static final int SeparatorWidth = 64;
 
     private Logger() {}
 
     public static void Configure(String LevelName, boolean IsVerbose, boolean EnableFile, String FilePath, int MaxEnt) {
-        CurrentLevel   = ParseLevel(LevelName);
+        CurrentLevel = ParseLevel(LevelName);
         VerboseEnabled = IsVerbose;
-        FileEnabled    = EnableFile;
-        LogFilePath    = FilePath;
-        MaxEntries     = MaxEnt;
-        if (EnableFile) StartFileWriter(FilePath);
+        FileEnabled = EnableFile;
+        LogFilePath = FilePath;
+        MaxEntries = MaxEnt;
+        if (EnableFile)
+            StartFileWriter(FilePath);
     }
 
     private static Level ParseLevel(String LevelName) {
@@ -54,7 +53,10 @@ public final class Logger {
     private static void StartFileWriter(String Path) {
         java.nio.file.Path Parent = Paths.get(Path).getParent();
         if (Parent != null) {
-            try { Files.createDirectories(Parent); } catch (Exception Ignored) {}
+            try {
+                Files.createDirectories(Parent);
+            } catch (Exception Ignored) {
+            }
         }
         WriterThread = new Thread(() -> {
             try (BufferedWriter Writer = new BufferedWriter(new FileWriter(Path, true))) {
@@ -70,7 +72,7 @@ public final class Logger {
                 }
             } catch (IOException WriteException) {
                 System.out.println(AnsiColor.White + "[" + AnsiColor.BrightRed + "ERROR" + AnsiColor.White + "] "
-                        + "Log file writer failed: " + WriteException.getMessage() + AnsiColor.Reset);
+                                   + "Log file writer failed: " + WriteException.getMessage() + AnsiColor.Reset);
             }
         }, "MetaphishLogFileWriter");
         WriterThread.setDaemon(true);
@@ -82,7 +84,8 @@ public final class Logger {
     }
 
     private static String Format(String Message, Object... Args) {
-        if (Args == null || Args.length == 0) return Message.replace("%n", System.lineSeparator());
+        if (Args == null || Args.length == 0)
+            return Message.replace("%n", System.lineSeparator());
         try {
             return String.format(Message, Args);
         } catch (java.util.IllegalFormatException FormatException) {
@@ -91,12 +94,14 @@ public final class Logger {
     }
 
     private static void Emit(Level MessageLevel, String PlainTag, String LevelColor, String Message, Object[] Args) {
-        if (MessageLevel.ordinal() < CurrentLevel.ordinal()) return;
+        if (MessageLevel.ordinal() < CurrentLevel.ordinal())
+            return;
         String Formatted = Format(Message, Args);
         String ColorLine = AnsiColor.White + "[" + LevelColor + PlainTag + AnsiColor.White + "] " + Formatted + AnsiColor.Reset;
         String PlainLine = "[" + Timestamp() + "] [" + PlainTag + "] " + Formatted;
         System.out.println(ColorLine);
-        if (FileEnabled) FileQueue.offer(PlainLine);
+        if (FileEnabled)
+            FileQueue.offer(PlainLine);
     }
 
     public static void Info(String Message, Object... Args) {
@@ -120,12 +125,13 @@ public final class Logger {
     }
 
     public static void Verbose(String Message, Object... Args) {
-        if (!VerboseEnabled) return;
+        if (!VerboseEnabled)
+            return;
         Emit(Level.VERBOSE, "TRACE", AnsiColor.Dim, Message, Args);
     }
 
     public static void Custom(String Text) {
-        Custom(Text, (Object[]) null);
+        Custom(Text, (Object[])null);
     }
 
     public static void Custom(String Text, Object... Args) {
@@ -136,13 +142,16 @@ public final class Logger {
     public static void Custom(String Text, long DelayMs) {
         Custom(Text);
         if (DelayMs > 0) {
-            try { Thread.sleep(DelayMs); }
-            catch (InterruptedException Interrupted) { Thread.currentThread().interrupt(); }
+            try {
+                Thread.sleep(DelayMs);
+            } catch (InterruptedException Interrupted) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
     public static void Custom(String Text, int DelayMs) {
-        Custom(Text, (long) DelayMs);
+        Custom(Text, (long)DelayMs);
     }
 
     public static void Visitor(String IpAddress, String UserAgent) {
@@ -150,8 +159,7 @@ public final class Logger {
     }
 
     public static void Capture(String IpAddress) {
-        Emit(Level.INFO, "OK", AnsiColor.BrightGreen,
-                "Data captured  " + AnsiColor.Orange + IpAddress, null);
+        Emit(Level.INFO, "OK", AnsiColor.BrightGreen, "Data captured  " + AnsiColor.Orange + IpAddress, null);
     }
 
     public static void Credential(String Username, String Password) {
@@ -160,23 +168,20 @@ public final class Logger {
         PrintRow("username", TruncateValue(Username, ValueMaxWidth), AnsiColor.BrightYellow);
         PrintRow("password", TruncateValue(Password, ValueMaxWidth), AnsiColor.BrightRed);
         System.out.println();
-        if (FileEnabled) FileQueue.offer("[" + Timestamp() + "] [CRED] Username=" + Username + " | Password=" + Password);
+        if (FileEnabled)
+            FileQueue.offer("[" + Timestamp() + "] [CRED] Username=" + Username + " | Password=" + Password);
     }
 
     public static void Camera(String IpAddress) {
-        Emit(Level.INFO, "OK", AnsiColor.BrightGreen,
-                "camera image  " + AnsiColor.Orange + IpAddress, null);
+        Emit(Level.INFO, "OK", AnsiColor.BrightGreen, "camera image  " + AnsiColor.Orange + IpAddress, null);
     }
 
     public static void Video(String IpAddress) {
-        Emit(Level.INFO, "OK", AnsiColor.BrightMagenta,
-                "Video capture  " + AnsiColor.Orange + IpAddress, null);
+        Emit(Level.INFO, "OK", AnsiColor.BrightMagenta, "Video capture  " + AnsiColor.Orange + IpAddress, null);
     }
 
     public static void Link(String Label, String Url) {
-        System.out.println(
-                AnsiColor.BrightBlack + "[" + AnsiColor.Cyan + AnsiColor.Bold + Label + AnsiColor.Reset + AnsiColor.BrightBlack + "]"
-                        + AnsiColor.Reset + "  " + AnsiColor.BrightWhite + AnsiColor.Bold + Url + AnsiColor.Reset);
+        System.out.println(AnsiColor.BrightBlack + "[" + AnsiColor.Cyan + AnsiColor.Bold + Label + AnsiColor.Reset + AnsiColor.BrightBlack + "]" + AnsiColor.Reset + "  " + AnsiColor.BrightWhite + AnsiColor.Bold + Url + AnsiColor.Reset);
     }
 
     public static void Separator() {
@@ -184,100 +189,88 @@ public final class Logger {
     }
 
     public static void PrintCapture(int CaptureNumber, Map<String, String> Data) {
-        String IpValue      = Data.getOrDefault("IpAddress", "");
-        String OsValue      = Data.getOrDefault("OsName", "");
-        String OsVersion    = Data.getOrDefault("OsVersion", "");
+        String IpValue = Data.getOrDefault("IpAddress", "");
+        String OsValue = Data.getOrDefault("OsName", "");
+        String OsVersion = Data.getOrDefault("OsVersion", "");
         String CountryValue = Data.getOrDefault("Country", "");
-        String CityValue    = Data.getOrDefault("City", "");
-        String IsProxy      = Data.getOrDefault("IsProxy", "");
-        String IsHosting    = Data.getOrDefault("IsHosting", "");
-        String IsMobile     = Data.getOrDefault("IsMobile", "");
-        String Timestamp    = Data.getOrDefault("Timestamp", "");
-        String DeviceType   = Data.getOrDefault("DeviceType", "");
-        String CamFront     = Data.getOrDefault("CameraFrontFile", "");
-        String CamBack      = Data.getOrDefault("CameraBackFile", "");
-        String CamVideo     = Data.getOrDefault("CameraVideoFile", "");
+        String CityValue = Data.getOrDefault("City", "");
+        String IsProxy = Data.getOrDefault("IsProxy", "");
+        String IsHosting = Data.getOrDefault("IsHosting", "");
+        String IsMobile = Data.getOrDefault("IsMobile", "");
+        String Timestamp = Data.getOrDefault("Timestamp", "");
+        String DeviceType = Data.getOrDefault("DeviceType", "");
+        String CamFront = Data.getOrDefault("CameraFrontFile", "");
+        String CamBack = Data.getOrDefault("CameraBackFile", "");
+        String CamVideo = Data.getOrDefault("CameraVideoFile", "");
         String CamVideoBack = Data.getOrDefault("CameraVideoBackFile", "");
-        String GpsLat       = Data.getOrDefault("GpsLatitude", "");
-        String GpsLon       = Data.getOrDefault("GpsLongitude", "");
+        String GpsLat = Data.getOrDefault("GpsLatitude", "");
+        String GpsLon = Data.getOrDefault("GpsLongitude", "");
 
         String RiskLabel;
         String RiskColor;
         if ("true".equals(IsProxy) || "true".equals(IsHosting)) {
-            RiskLabel = "PROXY/VPN"; RiskColor = AnsiColor.BrightRed;
+            RiskLabel = "PROXY/VPN";
+            RiskColor = AnsiColor.BrightRed;
         } else if ("true".equals(IsMobile) || "Mobile".equalsIgnoreCase(DeviceType)) {
-            RiskLabel = "MOBILE"; RiskColor = AnsiColor.BrightGreen;
+            RiskLabel = "MOBILE";
+            RiskColor = AnsiColor.BrightGreen;
         } else if (!DeviceType.isBlank() && !"Not Available".equals(DeviceType)) {
-            RiskLabel = DeviceType.toUpperCase(); RiskColor = AnsiColor.BrightBlue;
+            RiskLabel = DeviceType.toUpperCase();
+            RiskColor = AnsiColor.BrightBlue;
         } else {
-            RiskLabel = "DESKTOP"; RiskColor = AnsiColor.BrightBlue;
+            RiskLabel = "DESKTOP";
+            RiskColor = AnsiColor.BrightBlue;
         }
 
-        boolean HasCameraSuccess = "Uploaded".equals(CamFront) || "Uploaded".equals(CamBack)
-                || "Uploaded".equals(CamVideo) || "Uploaded".equals(CamVideoBack);
-        boolean HasCameraDenied  = CamFront.contains("Denied") || CamBack.contains("Denied")
-                || CamVideo.contains("Denied") || CamVideoBack.contains("Denied");
-        boolean HasGps = !GpsLat.isBlank() && !GpsLon.isBlank()
-                && !GpsLat.equals("Not Available") && !GpsLon.equals("Not Available")
-                && !GpsLat.equals("Permission Denied") && !GpsLat.equals("Not Captured");
+        boolean HasCameraSuccess = "Uploaded".equals(CamFront) || "Uploaded".equals(CamBack) || "Uploaded".equals(CamVideo) || "Uploaded".equals(CamVideoBack);
+        boolean HasCameraDenied = CamFront.contains("Denied") || CamBack.contains("Denied") || CamVideo.contains("Denied") || CamVideoBack.contains("Denied");
+        boolean HasGps = !GpsLat.isBlank() && !GpsLon.isBlank() && !GpsLat.equals("Not Available") && !GpsLon.equals("Not Available") && !GpsLat.equals("Permission Denied") && !GpsLat.equals("Not Captured");
 
         System.out.println();
 
         StringBuilder CaptureHeader = new StringBuilder("  ");
-        CaptureHeader.append(AnsiColor.Bold).append(AnsiColor.BrightWhite)
-                .append("CAPTURE #").append(CaptureNumber).append(AnsiColor.Reset);
+        CaptureHeader.append(AnsiColor.Bold).append(AnsiColor.BrightWhite).append("CAPTURE #").append(CaptureNumber).append(AnsiColor.Reset);
         if (!IpValue.isBlank()) {
-            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset)
-                    .append("  ").append(AnsiColor.Orange).append(IpValue).append(AnsiColor.Reset);
+            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset).append("  ").append(AnsiColor.Orange).append(IpValue).append(AnsiColor.Reset);
         }
         if (!OsValue.isBlank()) {
-            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset)
-                    .append("  ").append(AnsiColor.White)
-                    .append(OsValue).append(OsVersion.isBlank() ? "" : " " + OsVersion).append(AnsiColor.Reset);
+            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset).append("  ").append(AnsiColor.White).append(OsValue).append(OsVersion.isBlank() ? "" : " " + OsVersion).append(AnsiColor.Reset);
         }
         if (!CityValue.isBlank()) {
-            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset)
-                    .append("  ").append(AnsiColor.White)
-                    .append(CityValue).append(CountryValue.isBlank() ? "" : ", " + CountryValue).append(AnsiColor.Reset);
+            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset).append("  ").append(AnsiColor.White).append(CityValue).append(CountryValue.isBlank() ? "" : ", " + CountryValue).append(AnsiColor.Reset);
         } else if (!CountryValue.isBlank()) {
-            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset)
-                    .append("  ").append(AnsiColor.White).append(CountryValue).append(AnsiColor.Reset);
+            CaptureHeader.append("  ").append(AnsiColor.BrightBlack).append("│").append(AnsiColor.Reset).append("  ").append(AnsiColor.White).append(CountryValue).append(AnsiColor.Reset);
         }
         System.out.println(CaptureHeader);
 
         StringBuilder MetaLine = new StringBuilder("  ");
-        MetaLine.append(AnsiColor.BrightBlack).append("[").append(AnsiColor.Reset)
-                .append(RiskColor).append(AnsiColor.Bold).append(RiskLabel).append(AnsiColor.Reset)
-                .append(AnsiColor.BrightBlack).append("]").append(AnsiColor.Reset);
+        MetaLine.append(AnsiColor.BrightBlack).append("[").append(AnsiColor.Reset).append(RiskColor).append(AnsiColor.Bold).append(RiskLabel).append(AnsiColor.Reset).append(AnsiColor.BrightBlack).append("]").append(AnsiColor.Reset);
         if (!Timestamp.isBlank()) {
             MetaLine.append("  ").append(AnsiColor.BrightBlack).append("·  ").append(Timestamp).append(AnsiColor.Reset);
         }
         if (HasCameraSuccess) {
-            MetaLine.append("  ").append(AnsiColor.BrightBlack).append("·").append(AnsiColor.Reset)
-                    .append("  ").append(AnsiColor.BrightGreen).append(AnsiColor.Bold).append("◉ CAMERA OK").append(AnsiColor.Reset);
+            MetaLine.append("  ").append(AnsiColor.BrightBlack).append("·").append(AnsiColor.Reset).append("  ").append(AnsiColor.BrightGreen).append(AnsiColor.Bold).append("◉ CAMERA OK").append(AnsiColor.Reset);
         } else if (HasCameraDenied) {
-            MetaLine.append("  ").append(AnsiColor.BrightBlack).append("·").append(AnsiColor.Reset)
-                    .append("  ").append(AnsiColor.BrightRed).append("◎ CAM DENIED").append(AnsiColor.Reset);
+            MetaLine.append("  ").append(AnsiColor.BrightBlack).append("·").append(AnsiColor.Reset).append("  ").append(AnsiColor.BrightRed).append("◎ CAM DENIED").append(AnsiColor.Reset);
         }
         if (HasGps) {
-            MetaLine.append("  ").append(AnsiColor.BrightBlack).append("·").append(AnsiColor.Reset)
-                    .append("  ").append(AnsiColor.BrightCyan).append("⌖ GPS").append(AnsiColor.Reset);
+            MetaLine.append("  ").append(AnsiColor.BrightBlack).append("·").append(AnsiColor.Reset).append("  ").append(AnsiColor.BrightCyan).append("⌖ GPS").append(AnsiColor.Reset);
         }
         System.out.println(MetaLine);
         System.out.println();
 
-        PrintCaptureSection("DEVICE",      Data, new String[]{"OsName", "OsVersion", "DeviceType", "DeviceBrand", "DeviceModel", "Platform"});
-        PrintCaptureSection("BROWSER",     Data, new String[]{"BrowserName", "BrowserVersion", "Language", "LanguagesSupported", "VendorName", "DoNotTrack", "CookieEnabled", "PdfViewerEnabled", "PluginCount", "HistoryLength", "DocumentReadyState", "IsSecureContext"});
-        PrintCaptureSection("DISPLAY",     Data, new String[]{"ScreenResolution", "ScreenAvailable", "ViewportSize", "ColorDepth", "PixelRatio", "OrientationType", "OrientationAngle", "ColorScheme"});
-        PrintCaptureSection("HARDWARE",    Data, new String[]{"DeviceMemoryGb", "HardwareConcurrency", "MaxTouchPoints", "VideoInputCount", "AudioInputCount", "AudioOutputCount", "AudioContextSampleRate", "AudioContextChannelCount"});
-        PrintCaptureSection("NETWORK",     Data, new String[]{"IpAddress", "LocalIpAddresses", "ISP", "Organization", "AsNumber", "IsMobile", "IsProxy", "IsHosting", "ConnectionType", "EffectiveConnectionType", "DownlinkMbps", "NetworkRtt", "SaveData", "OnlineStatus", "PageUrl", "Referrer", "Timezone", "IpTimezone"});
-        PrintCaptureSection("LOCATION",    Data, new String[]{"Country", "Region", "City", "GpsLatitude", "GpsLongitude", "GpsAccuracy", "GpsAltitude", "GpsAltitudeAccuracy", "GpsHeading", "GpsSpeed"});
-        PrintCaptureSection("BATTERY",     Data, new String[]{"BatteryLevel", "BatteryCharging", "BatteryChargingTime", "BatteryDischargingTime"});
-        PrintCaptureSection("FEATURES",    Data, new String[]{"ServiceWorkerSupported", "IndexedDbSupported", "WebAssemblySupported", "WebRtcSupported", "GamepadApiSupported", "PaymentRequestSupported", "BluetoothAvailable", "UsbAvailable", "SpeechSynthesisAvailable", "SpeechRecognitionAvailable", "NotificationPermission", "ScreenCaptureSupported", "WebXrSupported", "DeviceMotionSupported", "PwaStandaloneMode", "ReducedMotion"});
-        PrintCaptureSection("FINGERPRINT", Data, new String[]{"CanvasFingerprint", "WebGlSupported", "WebGl2Supported", "WebGlRenderer", "WebGlVendor", "StorageQuotaMb", "StorageUsedMb", "InstalledFonts"});
-        PrintCaptureSection("CAMERA",      Data, new String[]{"CameraFrontFile", "CameraBackFile", "CameraVideoFile", "CameraVideoBackFile"});
-        PrintCaptureSection("KEYLOG",      Data, new String[]{"KeystrokeLog"});
-        PrintCaptureSection("MISC",        Data, new String[]{"Timestamp"});
+        PrintCaptureSection("DEVICE", Data, new String[] {"OsName", "OsVersion", "DeviceType", "DeviceBrand", "DeviceModel", "Platform"});
+        PrintCaptureSection("BROWSER", Data, new String[] {"BrowserName", "BrowserVersion", "Language", "LanguagesSupported", "VendorName", "DoNotTrack", "CookieEnabled", "PdfViewerEnabled", "PluginCount", "HistoryLength", "DocumentReadyState", "IsSecureContext"});
+        PrintCaptureSection("DISPLAY", Data, new String[] {"ScreenResolution", "ScreenAvailable", "ViewportSize", "ColorDepth", "PixelRatio", "OrientationType", "OrientationAngle", "ColorScheme"});
+        PrintCaptureSection("HARDWARE", Data, new String[] {"DeviceMemoryGb", "HardwareConcurrency", "MaxTouchPoints", "VideoInputCount", "AudioInputCount", "AudioOutputCount", "AudioContextSampleRate", "AudioContextChannelCount"});
+        PrintCaptureSection("NETWORK", Data, new String[] {"IpAddress", "LocalIpAddresses", "ISP", "Organization", "AsNumber", "IsMobile", "IsProxy", "IsHosting", "ConnectionType", "EffectiveConnectionType", "DownlinkMbps", "NetworkRtt", "SaveData", "OnlineStatus", "PageUrl", "Referrer", "Timezone", "IpTimezone"});
+        PrintCaptureSection("LOCATION", Data, new String[] {"Country", "Region", "City", "GpsLatitude", "GpsLongitude", "GpsAccuracy", "GpsAltitude", "GpsAltitudeAccuracy", "GpsHeading", "GpsSpeed"});
+        PrintCaptureSection("BATTERY", Data, new String[] {"BatteryLevel", "BatteryCharging", "BatteryChargingTime", "BatteryDischargingTime"});
+        PrintCaptureSection("FEATURES", Data, new String[] {"ServiceWorkerSupported", "IndexedDbSupported", "WebAssemblySupported", "WebRtcSupported", "GamepadApiSupported", "PaymentRequestSupported", "BluetoothAvailable", "UsbAvailable", "SpeechSynthesisAvailable", "SpeechRecognitionAvailable", "NotificationPermission", "ScreenCaptureSupported", "WebXrSupported", "DeviceMotionSupported", "PwaStandaloneMode", "ReducedMotion"});
+        PrintCaptureSection("FINGERPRINT", Data, new String[] {"CanvasFingerprint", "WebGlSupported", "WebGl2Supported", "WebGlRenderer", "WebGlVendor", "StorageQuotaMb", "StorageUsedMb", "InstalledFonts"});
+        PrintCaptureSection("CAMERA", Data, new String[] {"CameraFrontFile", "CameraBackFile", "CameraVideoFile", "CameraVideoBackFile"});
+        PrintCaptureSection("KEYLOG", Data, new String[] {"KeystrokeLog"});
+        PrintCaptureSection("MISC", Data, new String[] {"Timestamp"});
 
         if (HasGps) {
             System.out.println("  " + AnsiColor.BrightBlack + "GPS MAP" + AnsiColor.Reset);
@@ -294,7 +287,8 @@ public final class Logger {
                 SectionEntries.put(Key, Value);
             }
         }
-        if (SectionEntries.isEmpty()) return;
+        if (SectionEntries.isEmpty())
+            return;
 
         System.out.println("  " + AnsiColor.Yellow + AnsiColor.Bold + SectionName + AnsiColor.Reset);
         for (Map.Entry<String, String> Entry : SectionEntries.entrySet()) {
@@ -304,9 +298,7 @@ public final class Logger {
     }
 
     private static void PrintRow(String Label, String Value, String ValueColor) {
-        System.out.println("  " + AnsiColor.Dim + PadRight(Label, LabelColumnWidth) + AnsiColor.Reset
-                + "  " + AnsiColor.BrightBlack + "│" + AnsiColor.Reset
-                + "  " + ValueColor + Value + AnsiColor.Reset);
+        System.out.println("  " + AnsiColor.Dim + PadRight(Label, LabelColumnWidth) + AnsiColor.Reset + "  " + AnsiColor.BrightBlack + "│" + AnsiColor.Reset + "  " + ValueColor + Value + AnsiColor.Reset);
     }
 
     private static String GetValueColor(String Label, String Value) {
@@ -371,17 +363,21 @@ public final class Logger {
     }
 
     private static String TruncateValue(String Value, int MaxLength) {
-        if (Value == null) return "";
-        if (Value.length() <= MaxLength) return Value;
+        if (Value == null)
+            return "";
+        if (Value.length() <= MaxLength)
+            return Value;
         return Value.substring(0, MaxLength - 1) + "…";
     }
 
     private static String PadRight(String Text, int Width) {
-        if (Text.length() >= Width) return Text.substring(0, Width);
+        if (Text.length() >= Width)
+            return Text.substring(0, Width);
         return Text + " ".repeat(Width - Text.length());
     }
 
     public static void Shutdown() {
-        if (WriterThread != null) WriterThread.interrupt();
+        if (WriterThread != null)
+            WriterThread.interrupt();
     }
 }

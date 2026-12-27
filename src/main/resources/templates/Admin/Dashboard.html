@@ -223,11 +223,7 @@
             <div class="topbar-logo">Metaphish</div>
             <div class="topbar-right">
                 <div class="clock" id="Clock"></div>
-                <form
-                    method="POST"
-                    action="/status/logout"
-                    style="display: inline"
-                >
+                <form method="POST" action="/status/logout" style="display: inline">
                     <button class="logout-btn" type="submit">LOGOUT</button>
                 </form>
             </div>
@@ -254,15 +250,9 @@
             </div>
 
             <div class="export-bar">
-                <button class="export-btn" onclick="ExportJson()">
-                    EXPORT JSON
-                </button>
-                <button class="export-btn" onclick="ExportTxt()">
-                    EXPORT TXT
-                </button>
-                <button class="export-btn" onclick="ExportReport()">
-                    HTML REPORT
-                </button>
+                <button class="export-btn" onclick="ExportJson()">EXPORT JSON</button>
+                <button class="export-btn" onclick="ExportTxt()">EXPORT TXT</button>
+                <button class="export-btn" onclick="ExportReport()">HTML REPORT</button>
                 <button class="export-btn" onclick="LoadAll()">REFRESH</button>
             </div>
 
@@ -286,8 +276,7 @@
 
         <script>
             function UpdateClock() {
-                document.getElementById("Clock").textContent =
-                    new Date().toLocaleString();
+                document.getElementById("Clock").textContent = new Date().toLocaleString();
             }
             setInterval(UpdateClock, 1000);
             UpdateClock();
@@ -307,14 +296,10 @@
                         return R.json();
                     })
                     .then(function (Data) {
-                        document.getElementById("StatDevices").textContent =
-                            Data.DeviceCaptures;
-                        document.getElementById("StatForms").textContent =
-                            Data.FormCaptures;
-                        document.getElementById("StatImages").textContent =
-                            Data.CameraImages;
-                        document.getElementById("StatGps").textContent =
-                            Data.GpsLocations;
+                        document.getElementById("StatDevices").textContent = Data.DeviceCaptures;
+                        document.getElementById("StatForms").textContent = Data.FormCaptures;
+                        document.getElementById("StatImages").textContent = Data.CameraImages;
+                        document.getElementById("StatGps").textContent = Data.GpsLocations;
                     })
                     .catch(function () {});
             }
@@ -325,32 +310,20 @@
                         return R.json();
                     })
                     .then(function (Forms) {
-                        const Container =
-                            document.getElementById("FormsContainer");
+                        const Container = document.getElementById("FormsContainer");
                         if (!Forms || Forms.length === 0) {
-                            Container.innerHTML =
-                                '<div class="empty">No credentials captured yet.</div>';
+                            Container.innerHTML = '<div class="empty">No credentials captured yet.</div>';
                             return;
                         }
-                        let Html =
-                            "<table><thead><tr><th>#</th><th>Username / Email</th><th>Password</th><th>IP</th><th>Country</th><th>Timestamp</th></tr></thead><tbody>";
+                        let Html = "<table><thead><tr><th>#</th><th>Username / Email</th><th>Password</th><th>IP</th><th>Country</th><th>Timestamp</th></tr></thead><tbody>";
                         Forms.forEach(function (Form, Idx) {
                             Html += "<tr>";
                             Html += "<td>" + (Idx + 1) + "</td>";
-                            Html +=
-                                "<td>" +
-                                Escape(Form.Username || Form.Email || "") +
-                                "</td>";
-                            Html +=
-                                '<td><span class="badge badge-yellow">' +
-                                Escape(Form.Password || "") +
-                                "</span></td>";
-                            Html +=
-                                "<td>" + Escape(Form.IpAddress || "") + "</td>";
-                            Html +=
-                                "<td>" + Escape(Form.IpCountry || "") + "</td>";
-                            Html +=
-                                "<td>" + Escape(Form.Timestamp || "") + "</td>";
+                            Html += "<td>" + Escape(Form.Username || Form.Email || "") + "</td>";
+                            Html += '<td><span class="badge badge-yellow">' + Escape(Form.Password || "") + "</span></td>";
+                            Html += "<td>" + Escape(Form.IpAddress || "") + "</td>";
+                            Html += "<td>" + Escape(Form.IpCountry || "") + "</td>";
+                            Html += "<td>" + Escape(Form.Timestamp || "") + "</td>";
                             Html += "</tr>";
                         });
                         Html += "</tbody></table>";
@@ -365,110 +338,42 @@
                         return R.json();
                     })
                     .then(function (Captures) {
-                        const Container =
-                            document.getElementById("CapturesContainer");
-                        const CameraGrid =
-                            document.getElementById("CameraGrid");
+                        const Container = document.getElementById("CapturesContainer");
+                        const CameraGrid = document.getElementById("CameraGrid");
                         if (!Captures || Captures.length === 0) {
-                            Container.innerHTML =
-                                '<div class="empty">No device captures yet.</div>';
-                            CameraGrid.innerHTML =
-                                '<div class="empty">No camera images yet.</div>';
+                            Container.innerHTML = '<div class="empty">No device captures yet.</div>';
+                            CameraGrid.innerHTML = '<div class="empty">No camera images yet.</div>';
                             return;
                         }
 
                         let CameraHtml = "";
                         Captures.forEach(function (Cap, Idx) {
-                            if (
-                                Cap.CameraImageFile &&
-                                Cap.CameraImageFile !== "Not Available" &&
-                                Cap.CameraImageFile !== "Upload Failed" &&
-                                Cap.CameraImageFile !== "Permission Denied"
-                            ) {
-                                CameraHtml +=
-                                    '<div class="camera-card"><img src="/images/' +
-                                    Escape(Cap.CameraImageFile) +
-                                    '" onerror="this.parentElement.style.display=\'none\'"><div class="cam-info">#' +
-                                    (Idx + 1) +
-                                    " &mdash; " +
-                                    Escape(Cap.IpAddress || "") +
-                                    "</div></div>";
+                            if (Cap.CameraImageFile && Cap.CameraImageFile !== "Not Available" && Cap.CameraImageFile !== "Upload Failed" && Cap.CameraImageFile !== "Permission Denied") {
+                                CameraHtml += '<div class="camera-card"><img src="/images/' + Escape(Cap.CameraImageFile) + '" onerror="this.parentElement.style.display=\'none\'"><div class="cam-info">#' + (Idx + 1) + " &mdash; " + Escape(Cap.IpAddress || "") + "</div></div>";
                             }
                         });
-                        CameraGrid.innerHTML =
-                            CameraHtml ||
-                            '<div class="empty">No camera images yet.</div>';
+                        CameraGrid.innerHTML = CameraHtml || '<div class="empty">No camera images yet.</div>';
 
-                        let Html =
-                            "<table><thead><tr><th>#</th><th>IP</th><th>Country</th><th>Device</th><th>OS</th><th>Browser</th><th>GPS</th><th>Battery</th><th>Connection</th><th>Timestamp</th></tr></thead><tbody>";
+                        let Html = "<table><thead><tr><th>#</th><th>IP</th><th>Country</th><th>Device</th><th>OS</th><th>Browser</th><th>GPS</th><th>Battery</th><th>Connection</th><th>Timestamp</th></tr></thead><tbody>";
                         Captures.forEach(function (Cap, Idx) {
                             const Lat = Cap.GpsLatitude || "";
                             const Lon = Cap.GpsLongitude || "";
-                            const HasGps =
-                                Lat &&
-                                Lat !== "Permission Denied" &&
-                                Lat !== "Not Available";
+                            const HasGps = Lat && Lat !== "Permission Denied" && Lat !== "Not Available";
                             Html += "<tr>";
                             Html += "<td>" + (Idx + 1) + "</td>";
-                            Html +=
-                                "<td>" + Escape(Cap.IpAddress || "") + "</td>";
-                            Html +=
-                                "<td>" + Escape(Cap.IpCountry || "") + "</td>";
-                            Html +=
-                                "<td>" +
-                                Escape(
-                                    (Cap.DeviceBrand || "") +
-                                        " " +
-                                        (Cap.DeviceModel || "")
-                                ) +
-                                "</td>";
-                            Html +=
-                                "<td>" +
-                                Escape(
-                                    (Cap.OperatingSystem || "") +
-                                        " " +
-                                        (Cap.OperatingSystemVersion || "")
-                                ) +
-                                "</td>";
-                            Html +=
-                                "<td>" +
-                                Escape(
-                                    (Cap.Browser || "") +
-                                        " " +
-                                        (Cap.BrowserVersion || "")
-                                ) +
-                                "</td>";
+                            Html += "<td>" + Escape(Cap.IpAddress || "") + "</td>";
+                            Html += "<td>" + Escape(Cap.IpCountry || "") + "</td>";
+                            Html += "<td>" + Escape((Cap.DeviceBrand || "") + " " + (Cap.DeviceModel || "")) + "</td>";
+                            Html += "<td>" + Escape((Cap.OperatingSystem || "") + " " + (Cap.OperatingSystemVersion || "")) + "</td>";
+                            Html += "<td>" + Escape((Cap.Browser || "") + " " + (Cap.BrowserVersion || "")) + "</td>";
                             if (HasGps) {
-                                Html +=
-                                    '<td><a class="gps-link" href="https://maps.google.com/?q=' +
-                                    Lat +
-                                    "," +
-                                    Lon +
-                                    '" target="_blank">' +
-                                    Lat +
-                                    ", " +
-                                    Lon +
-                                    "</a></td>";
+                                Html += '<td><a class="gps-link" href="https://maps.google.com/?q=' + Lat + "," + Lon + '" target="_blank">' + Lat + ", " + Lon + "</a></td>";
                             } else {
-                                Html +=
-                                    '<td><span class="badge badge-red">No GPS</span></td>';
+                                Html += '<td><span class="badge badge-red">No GPS</span></td>';
                             }
-                            Html +=
-                                "<td>" +
-                                Escape(Cap.BatteryLevel || "") +
-                                "</td>";
-                            Html +=
-                                "<td>" +
-                                Escape(Cap.EffectiveConnectionType || "") +
-                                " " +
-                                Escape(
-                                    Cap.DownlinkMbps
-                                        ? Cap.DownlinkMbps + " Mbps"
-                                        : ""
-                                ) +
-                                "</td>";
-                            Html +=
-                                "<td>" + Escape(Cap.Timestamp || "") + "</td>";
+                            Html += "<td>" + Escape(Cap.BatteryLevel || "") + "</td>";
+                            Html += "<td>" + Escape(Cap.EffectiveConnectionType || "") + " " + Escape(Cap.DownlinkMbps ? Cap.DownlinkMbps + " Mbps" : "") + "</td>";
+                            Html += "<td>" + Escape(Cap.Timestamp || "") + "</td>";
                             Html += "</tr>";
                         });
                         Html += "</tbody></table>";
@@ -478,11 +383,7 @@
             }
 
             function Escape(Text) {
-                return String(Text)
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;");
+                return String(Text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
             }
 
             function ExportJson() {

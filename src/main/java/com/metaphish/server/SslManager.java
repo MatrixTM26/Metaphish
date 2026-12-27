@@ -34,10 +34,12 @@ public final class SslManager {
 
     private void EnsureKeystoreExists() throws IOException, InterruptedException {
         File KeystoreFile = new File(KeystorePath);
-        if (KeystoreFile.exists()) return;
+        if (KeystoreFile.exists())
+            return;
 
         File Parent = KeystoreFile.getParentFile();
-        if (Parent != null) Parent.mkdirs();
+        if (Parent != null)
+            Parent.mkdirs();
 
         String JavaHome = System.getProperty("java.home");
         String KeytoolPath = JavaHome + "/bin/keytool";
@@ -45,19 +47,7 @@ public final class SslManager {
         String LanIp = DetectLanIp();
         String San = "san=ip:127.0.0.1,ip:::1,dns:localhost" + (LanIp != null ? ",ip:" + LanIp : "");
 
-        ProcessBuilder Builder = new ProcessBuilder(
-                KeytoolPath, "-genkeypair",
-                "-alias", "metaphish",
-                "-keyalg", "RSA",
-                "-keysize", "2048",
-                "-validity", "3650",
-                "-storetype", "PKCS12",
-                "-keystore", KeystorePath,
-                "-storepass", KeystorePassword,
-                "-keypass", KeystorePassword,
-                "-dname", "CN=metaphish,OU=Metaphish,O=Metaphish,L=Local,S=Local,C=US",
-                "-ext", San
-        );
+        ProcessBuilder Builder = new ProcessBuilder(KeytoolPath, "-genkeypair", "-alias", "metaphish", "-keyalg", "RSA", "-keysize", "2048", "-validity", "3650", "-storetype", "PKCS12", "-keystore", KeystorePath, "-storepass", KeystorePassword, "-keypass", KeystorePassword, "-dname", "CN=metaphish,OU=Metaphish,O=Metaphish,L=Local,S=Local,C=US", "-ext", San);
         Builder.redirectErrorStream(true);
         Process KeytoolProcess = Builder.start();
         KeytoolProcess.waitFor();
@@ -68,7 +58,8 @@ public final class SslManager {
             Enumeration<NetworkInterface> Interfaces = NetworkInterface.getNetworkInterfaces();
             while (Interfaces.hasMoreElements()) {
                 NetworkInterface Interface = Interfaces.nextElement();
-                if (Interface.isLoopback() || !Interface.isUp()) continue;
+                if (Interface.isLoopback() || !Interface.isUp())
+                    continue;
                 Enumeration<InetAddress> Addresses = Interface.getInetAddresses();
                 while (Addresses.hasMoreElements()) {
                     InetAddress Address = Addresses.nextElement();
@@ -77,7 +68,8 @@ public final class SslManager {
                     }
                 }
             }
-        } catch (Exception Ignored) {}
+        } catch (Exception Ignored) {
+        }
         return null;
     }
 }

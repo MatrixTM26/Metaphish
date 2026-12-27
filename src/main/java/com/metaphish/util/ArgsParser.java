@@ -5,7 +5,7 @@ import java.util.Map;
 
 public final class ArgsParser {
     private final Map<String, String> Values = new HashMap<>();
-    private final Map<String, Boolean> Flags  = new HashMap<>();
+    private final Map<String, Boolean> Flags = new HashMap<>();
 
     private ArgsParser() {}
 
@@ -34,14 +34,16 @@ public final class ArgsParser {
 
     public boolean Has(String... Keys) {
         for (String Key : Keys) {
-            if (Flags.containsKey(Key) || Values.containsKey(Key)) return true;
+            if (Flags.containsKey(Key) || Values.containsKey(Key))
+                return true;
         }
         return false;
     }
 
     public String Get(String DefaultValue, String... Keys) {
         for (String Key : Keys) {
-            if (Values.containsKey(Key)) return Values.get(Key);
+            if (Values.containsKey(Key))
+                return Values.get(Key);
         }
         return DefaultValue;
     }
