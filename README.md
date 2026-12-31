@@ -228,30 +228,39 @@ java -jar target/metaphish.jar --ssl --port 443
 Each victim visit generates a capture record with the following data points:
 
 ### Device & Browser
+
 `OsName` · `OsVersion` · `DeviceType` · `DeviceBrand` · `DeviceModel` · `BrowserName` · `BrowserVersion` · `Platform` · `Language` · `LanguagesSupported` · `VendorName` · `DoNotTrack` · `CookieEnabled` · `PdfViewerEnabled` · `PluginCount` · `HistoryLength` · `DocumentReadyState`
 
 ### Display
+
 `ScreenResolution` · `ScreenAvailable` · `ViewportSize` · `ColorDepth` · `PixelRatio` · `OrientationType` · `OrientationAngle`
 
 ### Hardware
+
 `DeviceMemoryGb` · `HardwareConcurrency` · `MaxTouchPoints` · `VideoInputCount` · `AudioInputCount` · `AudioOutputCount` · `AudioContextSampleRate` · `AudioContextChannelCount`
 
 ### Network & IP Geolocation
+
 `IpAddress` · `Country` · `Region` · `City` · `ISP` · `Organization` · `AsNumber` · `IsMobile` · `IsProxy` · `IsHosting` · `IpTimezone` · `ConnectionType` · `EffectiveConnectionType` · `DownlinkMbps` · `NetworkRtt` · `SaveData` · `OnlineStatus`
 
 ### GPS Location
+
 `GpsLatitude` · `GpsLongitude` · `GpsAccuracy` · `GpsAltitude` · `GpsAltitudeAccuracy` · `GpsHeading` · `GpsSpeed`
 
 ### Battery
+
 `BatteryLevel` · `BatteryCharging` · `BatteryChargingTime` · `BatteryDischargingTime`
 
 ### Browser Feature Detection
+
 `ServiceWorkerSupported` · `IndexedDbSupported` · `WebAssemblySupported` · `WebRtcSupported` · `GamepadApiSupported` · `PaymentRequestSupported` · `BluetoothAvailable` · `UsbAvailable` · `SpeechSynthesisAvailable` · `SpeechRecognitionAvailable` · `NotificationPermission`
 
 ### Fingerprinting
+
 `CanvasFingerprint` · `WebGlSupported` · `WebGl2Supported` · `WebGlRenderer` · `WebGlVendor` · `StorageQuotaMb` · `StorageUsedMb`
 
 ### Camera
+
 `CameraFrontFile` · `CameraBackFile` · `CameraVideoFile` · `CameraVideoBackFile`
 
 ---

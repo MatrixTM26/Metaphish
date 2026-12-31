@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class Metaphish {
-
     public static void main(String[] Arguments) throws Exception {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));

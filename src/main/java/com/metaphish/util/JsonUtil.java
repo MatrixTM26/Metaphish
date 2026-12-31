@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class JsonUtil {
-
     private JsonUtil() {}
 
     public static String ToJson(Map<String, ?> Data) {
@@ -201,7 +200,7 @@ public final class JsonUtil {
                                 }
                             }
                         }
-                        default -> Builder.append(Escape);
+                            default -> Builder.append(Escape);
                     }
                 } else {
                     Builder.append(Ch);

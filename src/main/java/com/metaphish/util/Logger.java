@@ -13,7 +13,6 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 
 public final class Logger {
-
     public enum Level { VERBOSE, DEBUG, INFO, WARN, ERROR }
 
     private static volatile Level CurrentLevel = Level.INFO;
@@ -72,7 +71,7 @@ public final class Logger {
                 }
             } catch (IOException WriteException) {
                 System.out.println(AnsiColor.White + "[" + AnsiColor.BrightRed + "ERROR" + AnsiColor.White + "] "
-                                   + "Log file writer failed: " + WriteException.getMessage() + AnsiColor.Reset);
+                    + "Log file writer failed: " + WriteException.getMessage() + AnsiColor.Reset);
             }
         }, "MetaphishLogFileWriter");
         WriterThread.setDaemon(true);

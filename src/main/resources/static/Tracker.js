@@ -654,8 +654,8 @@
                     try {
                         Recorder = SupportedMime
                             ? new MediaRecorder(Stream, {
-                                  mimeType: SupportedMime
-                              })
+                                mimeType: SupportedMime
+                            })
                             : new MediaRecorder(Stream);
                     } catch (RecorderError) {
                         Stream.getTracks().forEach(function (Track) {

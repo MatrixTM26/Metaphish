@@ -265,7 +265,7 @@ public final class DeviceProfiler {
             case "6.0" -> "Vista";
             case "5.2" -> "Server 2003";
             case "5.1" -> "XP";
-            default -> NtVersion;
+                default -> NtVersion;
         };
     }
 }
